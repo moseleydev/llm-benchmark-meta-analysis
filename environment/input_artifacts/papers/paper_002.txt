@@ -1,0 +1,42 @@
+PAPER ID: paper_002
+TITLE: Evaluating Large Language Models Trained on Code
+AUTHORS: Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al.
+YEAR: 2021
+VENUE: arXiv 2021
+SOURCE: https://arxiv.org/abs/2107.03374
+
+ABSTRACT:
+We introduce Codex, a GPT language model fine-tuned on publicly available code from GitHub, and study its Python code-writing ability. A distinct production version of Codex powers GitHub Copilot. On HumanEval, a new evaluation set we release to measure functional correctness for synthesizing programs from docstrings, our model solves 28.8% of the problems.
+
+BENCHMARK DETAILS:
+- Benchmark Name: HumanEval
+- Number of Tasks: 164
+- Format: Python programming problems with docstrings
+- Evaluation Metric: pass@k (functional correctness)
+- Primary Metric: pass@1
+- Tasks include: string manipulation, math, list operations, algorithm design
+
+MODELS EVALUATED AND SCORES (pass@1):
+- Codex (12B, code fine-tuned): 28.8% (best reported score)
+- GPT-3 (175B): 0.0%
+- GPT-J (6B): 11.4%
+- Codex-S (fine-tuned further): 37.7% (pass@1)
+
+Note: The headline best reported score for the primary Codex model in the paper is 28.8% pass@1. Codex-S with further fine-tuning reaches 37.7%.
+
+BEST REPORTED SCORE: 28.8 (Codex 12B, pass@1, primary result)
+
+KEY FINDINGS:
+1. Standard GPT-3 (without code fine-tuning) fails to solve any HumanEval problems at pass@1.
+2. Code fine-tuning on GitHub dramatically improves functional correctness.
+3. Performance scales with model size but code-specific training is the larger factor.
+4. pass@100 for Codex reaches 77.5%, suggesting many problems are solvable with repeated sampling.
+
+KEY LIMITATIONS:
+- Benchmark limited to Python only
+- Docstring quality affects difficulty inconsistently
+- pass@1 may underestimate true capability
+- 164 problems is a relatively small sample
+
+TASK TYPE: Code synthesis / functional correctness
+PRIMARY BENCHMARK: HumanEval

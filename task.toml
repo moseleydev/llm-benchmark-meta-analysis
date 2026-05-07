@@ -1,0 +1,25 @@
+[task]
+name = "swarmbench/llm-benchmark-meta-analysis-8paper-fanout"
+description = "Extract structured evaluation data from 8 landmark LLM benchmark papers (MMLU, HumanEval, GSM8K, BIG-Bench, HellaSwag, TruthfulQA, MATH, MBPP) and synthesize a comparative analysis JSON. Each paper requires independent extraction of title, year, benchmark name, models evaluated, best score, task count, and key limitation. A final synthesis step computes aggregate statistics and cross-paper comparisons."
+
+[metadata]
+verifier_type = "executable"
+domain = "knowledge-research"
+coordination_pattern = "fan-out-synthesize"
+human_solving_hours_estimate = 6.0
+human_solving_hours_justification = "A researcher must carefully read all 8 papers (avg ~20 min each = ~2.7h), extract 7 structured fields per paper with precision (avg ~10 min each = ~1.3h), and compute 10 synthesis fields with cross-paper aggregation (~1h). Total ~5–6h for a researcher unfamiliar with all 8 benchmarks."
+estimated_sub_agents = 9
+input_token_estimate = 32000
+reference_link = "https://arxiv.org/abs/2009.03300"
+why_multi_agent = "Eight papers must each be read and extracted independently with identical schema. A single agent reading all 8 papers sequentially faces context overload, attention degradation across 32K+ tokens, and a high risk of cross-paper confusion (mixing scores, task counts, or model names between benchmarks). Eight parallel extraction agents — one per paper — each operate on a single paper with clean isolated context, then a synthesizer merges and validates completeness."
+
+[agent]
+timeout_sec = 600
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+cpus = 2
+memory_mb = 2048
+build_timeout_sec = 300

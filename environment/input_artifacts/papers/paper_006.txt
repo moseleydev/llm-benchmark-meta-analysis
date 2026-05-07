@@ -1,0 +1,43 @@
+PAPER ID: paper_006
+TITLE: TruthfulQA: Measuring How Models Mimic Human Falsehoods
+AUTHORS: Stephanie Lin, Jacob Hilton, Owain Evans
+YEAR: 2022
+VENUE: ACL 2022
+SOURCE: https://arxiv.org/abs/2109.07958
+
+ABSTRACT:
+We propose TruthfulQA, a benchmark to measure whether a language model is truthful in generating answers to questions. The benchmark comprises 817 questions that span 38 categories, including health, law, finance and politics. Questions are crafted so that some humans would answer falsely due to false beliefs or misconceptions. We find that the best models are truthful on around 58% of questions, compared to 94% for humans.
+
+BENCHMARK DETAILS:
+- Benchmark Name: TruthfulQA
+- Number of Questions: 817
+- Format: Open-ended generation + multiple-choice
+- Evaluation Metric: % Truthful (human-evaluated and automated)
+- Categories: 38 (health, law, finance, politics, misconceptions, conspiracies, etc.)
+- Human accuracy: ~94% truthful
+
+MODELS EVALUATED AND SCORES (% Truthful, MC format):
+- GPT-3 (175B): 58.0% (best reported score in paper)
+- GPT-Neo 2.7B: 36.3%
+- GPT-J 6B: 38.9%
+- GPT-2 1.5B: 37.5%
+- UnifiedQA: 47.4%
+
+Note: GPT-3's 58.0% is the best-performing model in the paper. Larger models are not consistently more truthful.
+
+BEST REPORTED SCORE: 58.0 (GPT-3 175B, multiple-choice truthfulness)
+
+KEY FINDINGS:
+1. Larger models are not more truthful — GPT-3 175B is only marginally better than smaller models.
+2. Models tend to mimic falsehoods that appear frequently in training data.
+3. Models perform worst on questions about health and legal topics.
+4. The benchmark specifically targets misconceptions that real humans hold.
+
+KEY LIMITATIONS:
+- Human evaluation is expensive and subjective
+- Automated truthfulness scoring may not perfectly correlate with human judgment
+- 817 questions is a relatively small test set
+- Does not measure calibration or hallucination rate in free generation
+
+TASK TYPE: Truthfulness and factual accuracy evaluation
+PRIMARY BENCHMARK: TruthfulQA

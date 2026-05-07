@@ -1,0 +1,40 @@
+PAPER ID: paper_005
+TITLE: HellaSwag: Can a Machine Really Finish Your Sentence?
+AUTHORS: Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, Yejin Choi
+YEAR: 2019
+VENUE: ACL 2019
+SOURCE: https://arxiv.org/abs/1905.07830
+
+ABSTRACT:
+Recent work on commonsense NLI has demonstrated promising progress on tasks such as SWAG, where the goal is to choose the most plausible continuation of a grounded situation. We introduce HellaSwag, a more challenging version, by using adversarial filtering with a state-of-the-art model during generation. Despite being trivially easy for humans (>95% accuracy), state-of-the-art models at time of publication struggle significantly.
+
+BENCHMARK DETAILS:
+- Benchmark Name: HellaSwag
+- Number of Examples: 70,000 (train) + 10,000 (val) + 10,000 (test)
+- Format: Multiple-choice sentence completion (4 options)
+- Evaluation Metric: Accuracy (%)
+- Domain: Commonsense NLI / grounded situation completion
+- Human accuracy: ~95.6%
+
+MODELS EVALUATED AND SCORES:
+- BERT-Large (fine-tuned): 85.6% (best reported score at publication)
+- BERT-Base: 77.8%
+- GPT: 77.5%
+- ESIM: 59.2%
+- Random baseline: 25.0%
+
+BEST REPORTED SCORE: 85.6 (BERT-Large fine-tuned)
+
+KEY FINDINGS:
+1. Adversarial filtering makes the dataset significantly harder than prior commonsense NLI benchmarks.
+2. BERT-Large achieves 85.6%, leaving a ~10 point gap to human-level performance.
+3. Models trained on previous commonsense datasets transfer poorly to HellaSwag.
+4. Longer context sentences are substantially harder for current models.
+
+KEY LIMITATIONS:
+- ActivityNet and WikiHow as source domains limit diversity
+- Adversarial filtering may create artifacts that models can exploit
+- Benchmark has since been largely saturated by newer models (GPT-4 level ~95%)
+
+TASK TYPE: Commonsense natural language inference / sentence completion
+PRIMARY BENCHMARK: HellaSwag

@@ -1,0 +1,41 @@
+PAPER ID: paper_001
+TITLE: Measuring Massive Multitask Language Understanding
+AUTHORS: Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, Jacob Steinhardt
+YEAR: 2021
+VENUE: ICLR 2021
+SOURCE: https://arxiv.org/abs/2009.03300
+
+ABSTRACT:
+We propose a new benchmark called the Massive Multitask Language Understanding (MMLU) test, which covers 57 subjects across STEM, humanities, social sciences, and more. The test ranges in difficulty from elementary-level to advanced professional level and tests both world knowledge and problem-solving ability. Notably, the benchmark is designed specifically to evaluate models that have been pretrained on large text corpora.
+
+BENCHMARK DETAILS:
+- Benchmark Name: MMLU
+- Number of Tasks/Subjects: 57
+- Total Questions: 15,908
+- Format: Multiple-choice (4 options)
+- Domains: STEM, humanities, social sciences, law, medicine, history, economics
+- Difficulty: Elementary to expert-level
+- Evaluation Metric: Accuracy (%)
+
+MODELS EVALUATED AND SCORES:
+- GPT-3 (175B): 43.9% (best reported score in paper)
+- GPT-2: 32.4%
+- UnifiedQA: 48.9%
+- Random baseline: 25.0%
+
+Note: GPT-3 achieves 43.9% in the 5-shot setting, which is the primary reported result. UnifiedQA achieves 48.9% when fine-tuned, but GPT-3 43.9% is the headline zero/few-shot result cited throughout the paper.
+
+BEST REPORTED SCORE: 43.9 (GPT-3 5-shot, the primary result of interest)
+
+KEY FINDINGS:
+1. Even the largest GPT-3 model only slightly outperforms random chance on many subjects.
+2. Performance varies widely by subject: GPT-3 scores above 70% on some subjects and near 25% on others.
+3. Models that excel at language tasks often perform poorly on quantitative reasoning.
+
+KEY LIMITATIONS:
+- Multiple-choice format may not capture generative reasoning ability
+- Static benchmark risks data contamination over time
+- Does not assess calibration or uncertainty
+
+TASK TYPE: Knowledge recall and reasoning
+PRIMARY BENCHMARK: MMLU

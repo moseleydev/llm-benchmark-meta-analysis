@@ -1,0 +1,40 @@
+PAPER ID: paper_008
+TITLE: Program Synthesis with Large Language Models
+AUTHORS: Jacob Austin, Augustus Odena, Maxwell Nye, Maarten Bosma, Henryk Michalewski, David Dohan, Ellen Jiang, Carrie Cai, Michael Terry, Quoc Le, Charles Sutton
+YEAR: 2021
+VENUE: arXiv 2021
+SOURCE: https://arxiv.org/abs/2108.07732
+
+ABSTRACT:
+This paper explores the use of large language models for program synthesis. We introduce the Mostly Basic Python Problems (MBPP) benchmark, a dataset of 374 crowd-sourced Python programming problems designed for entry-level programmers. Each problem consists of a task description, code solution, and 3 automated test cases. We evaluate several models and find that a fine-tuned Codex variant achieves 35.4% pass@1.
+
+BENCHMARK DETAILS:
+- Benchmark Name: MBPP (Mostly Basic Python Problems)
+- Number of Tasks: 374
+- Format: Python programming tasks with task descriptions and 3 test cases each
+- Evaluation Metric: pass@1 (functional correctness against test cases)
+- Difficulty: Entry-level / introductory Python programming
+- Source: Crowd-sourced from entry-level programmers
+
+MODELS EVALUATED AND SCORES (pass@1):
+- Codex-S fine-tuned: 35.4% (best reported score in paper)
+- Codex (base): 31.2%
+- GPT-3: 10.2%
+- PaLM 540B: 36.8% (reported in subsequent work, not original paper)
+
+BEST REPORTED SCORE: 35.4 (Codex-S fine-tuned, pass@1)
+
+KEY FINDINGS:
+1. Fine-tuned code models substantially outperform general language models on basic programming tasks.
+2. GPT-3 without code fine-tuning achieves only 10.2%, confirming the importance of domain-specific training.
+3. MBPP problems are simpler than HumanEval on average, reflecting entry-level task design.
+4. Automated test cases with only 3 assertions per problem may allow correct-looking but incorrect solutions.
+
+KEY LIMITATIONS:
+- Only 3 test cases per problem is insufficient to fully specify correct behavior
+- Crowd-sourced problems vary in clarity and specification quality
+- Entry-level difficulty means stronger models quickly saturate this benchmark
+- Python-only limits generalization claims
+
+TASK TYPE: Code synthesis / functional correctness
+PRIMARY BENCHMARK: MBPP

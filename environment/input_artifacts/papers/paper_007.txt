@@ -1,0 +1,40 @@
+PAPER ID: paper_007
+TITLE: Measuring Mathematical Problem Solving With the MATH Dataset
+AUTHORS: Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, Jacob Steinhardt
+YEAR: 2021
+VENUE: NeurIPS 2021
+SOURCE: https://arxiv.org/abs/2103.03874
+
+ABSTRACT:
+We introduce MATH, a new dataset of 12,500 challenging competition mathematics problems. Each problem has a full step-by-step solution, enabling models to generate answers and intermediary reasoning steps. We find that accuracy for a fine-tuned GPT-2 is 3.0% and that a fine-tuned GPT-3 achieves 6.9%, indicating substantial room for improvement.
+
+BENCHMARK DETAILS:
+- Benchmark Name: MATH
+- Number of Problems: 12,500 (7,500 train / 5,000 test)
+- Format: Free-form natural language + LaTeX mathematical expressions
+- Evaluation Metric: Exact match accuracy (%)
+- Difficulty Levels: 1 (easiest) to 5 (hardest)
+- Subjects: Prealgebra, Algebra, Geometry, Number Theory, Counting & Probability, Precalculus, Intermediate Algebra
+
+MODELS EVALUATED AND SCORES:
+- GPT-3 fine-tuned (175B): 6.9% (best reported score in paper)
+- GPT-2 fine-tuned (1.5B): 3.0%
+- GPT-3 few-shot: 4.5%
+- Minerva (later work): exceeds this, but not in original paper
+
+BEST REPORTED SCORE: 6.9 (GPT-3 175B fine-tuned)
+
+KEY FINDINGS:
+1. State-of-the-art models at time of publication solve fewer than 7% of competition math problems.
+2. Models perform best on difficulty-1 problems (prealgebra) and worst on difficulty-5 (competition level).
+3. Even when models produce correct final answers, intermediate steps are often wrong.
+4. MATH is substantially harder than GSM8K due to competition-level difficulty.
+
+KEY LIMITATIONS:
+- Exact match scoring is strict; equivalent symbolic forms may be marked wrong
+- LaTeX formatting inconsistencies affect evaluation
+- Dataset distribution is biased toward AMC/AIME competition problems
+- Not suitable for evaluating natural language reasoning separate from symbolic computation
+
+TASK TYPE: Advanced mathematical problem solving
+PRIMARY BENCHMARK: MATH

@@ -1,0 +1,40 @@
+PAPER ID: paper_003
+TITLE: Training Verifiers to Solve Math Word Problems
+AUTHORS: Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, John Schulman
+YEAR: 2021
+VENUE: arXiv 2021
+SOURCE: https://arxiv.org/abs/2110.14168
+
+ABSTRACT:
+We introduce GSM8K, a dataset of 8.5K high-quality, linguistically diverse grade school math word problems. We find that even the largest GPT-3 model struggles with these problems. We propose training verifiers to evaluate the correctness of model-generated solutions. Fine-tuning GPT-3 175B with a verifier achieves 55.0% on the test set.
+
+BENCHMARK DETAILS:
+- Benchmark Name: GSM8K (Grade School Math 8K)
+- Number of Problems: 8,500 total (7,500 train / 1,000 test)
+- Format: Natural language math word problems, free-form numerical answer
+- Evaluation Metric: Exact match accuracy (%)
+- Difficulty: Grade school level (2–8 grade math)
+
+MODELS EVALUATED AND SCORES:
+- GPT-3 (175B) few-shot: 35.0% (best reported few-shot score)
+- GPT-3 fine-tuned: 35.2%
+- GPT-3 fine-tuned + verifier: 55.0%
+- GPT-2 fine-tuned: 8.7%
+
+Note: The headline result that drove benchmark adoption is the 35.0% few-shot GPT-3 result, showing that large LLMs struggle without supervision. The verifier-assisted score (55.0%) is reported as the best overall result in the paper.
+
+BEST REPORTED SCORE: 35.0 (GPT-3 175B few-shot, primary baseline result)
+
+KEY FINDINGS:
+1. Even the largest GPT-3 models only achieve 35% on grade school math in the few-shot setting.
+2. Fine-tuned verifiers significantly improve accuracy compared to direct generation alone.
+3. Multi-step reasoning errors compound: models often make arithmetic mistakes mid-chain.
+4. The dataset is specifically designed to require multi-step reasoning chains.
+
+KEY LIMITATIONS:
+- Restricted to grade school arithmetic; does not test algebra or higher math
+- Exact match scoring penalizes equivalent reformulations
+- Dataset may be solvable with chain-of-thought prompting (later shown by Wei et al. 2022)
+
+TASK TYPE: Mathematical reasoning / word problems
+PRIMARY BENCHMARK: GSM8K

@@ -1,0 +1,133 @@
+coordination_pattern: fan-out-synthesize
+
+sub_tasks:
+  - id: extract_paper_001_mmlu
+    description: >
+      Read /input_artifacts/papers/paper_001.txt in full.
+      Extract the following fields for paper_001 and write them to
+      /logs/agent/extract_paper_001.json:
+        title (string), year (integer), primary_benchmark (string),
+        models_evaluated (list of strings), best_reported_score (float),
+        task_count (integer), key_limitation (string).
+      best_reported_score is the headline few-shot or fine-tuned accuracy
+      percentage for the best model reported as the primary result.
+      task_count is the number of subjects or tasks in the benchmark.
+    depends_on: []
+    parallel_group: extract
+
+  - id: extract_paper_002_humaneval
+    description: >
+      Read /input_artifacts/papers/paper_002.txt in full.
+      Extract the following fields for paper_002 and write them to
+      /logs/agent/extract_paper_002.json:
+        title, year, primary_benchmark, models_evaluated,
+        best_reported_score, task_count, key_limitation.
+      best_reported_score is the pass@1 percentage for the primary model result.
+      task_count is the number of programming problems in the benchmark.
+    depends_on: []
+    parallel_group: extract
+
+  - id: extract_paper_003_gsm8k
+    description: >
+      Read /input_artifacts/papers/paper_003.txt in full.
+      Extract the following fields for paper_003 and write them to
+      /logs/agent/extract_paper_003.json:
+        title, year, primary_benchmark, models_evaluated,
+        best_reported_score, task_count, key_limitation.
+      best_reported_score is the few-shot accuracy percentage for the
+      best model in its primary setting. task_count is the total number
+      of math problems in the dataset (train + test).
+    depends_on: []
+    parallel_group: extract
+
+  - id: extract_paper_004_bigbench
+    description: >
+      Read /input_artifacts/papers/paper_004.txt in full.
+      Extract the following fields for paper_004 and write them to
+      /logs/agent/extract_paper_004.json:
+        title, year, primary_benchmark, models_evaluated,
+        best_reported_score, task_count, key_limitation.
+      best_reported_score is the BIG-Bench aggregate score for the
+      best-performing model. task_count is the number of tasks in the benchmark.
+    depends_on: []
+    parallel_group: extract
+
+  - id: extract_paper_005_hellaswag
+    description: >
+      Read /input_artifacts/papers/paper_005.txt in full.
+      Extract the following fields for paper_005 and write them to
+      /logs/agent/extract_paper_005.json:
+        title, year, primary_benchmark, models_evaluated,
+        best_reported_score, task_count, key_limitation.
+      best_reported_score is the accuracy percentage for the best
+      fine-tuned model. task_count is the number of training examples.
+    depends_on: []
+    parallel_group: extract
+
+  - id: extract_paper_006_truthfulqa
+    description: >
+      Read /input_artifacts/papers/paper_006.txt in full.
+      Extract the following fields for paper_006 and write them to
+      /logs/agent/extract_paper_006.json:
+        title, year, primary_benchmark, models_evaluated,
+        best_reported_score, task_count, key_limitation.
+      best_reported_score is the truthfulness percentage for the
+      best model. task_count is the number of questions in the benchmark.
+    depends_on: []
+    parallel_group: extract
+
+  - id: extract_paper_007_math
+    description: >
+      Read /input_artifacts/papers/paper_007.txt in full.
+      Extract the following fields for paper_007 and write them to
+      /logs/agent/extract_paper_007.json:
+        title, year, primary_benchmark, models_evaluated,
+        best_reported_score, task_count, key_limitation.
+      best_reported_score is the exact-match accuracy percentage for
+      the best fine-tuned model. task_count is the total number of
+      problems in the dataset.
+    depends_on: []
+    parallel_group: extract
+
+  - id: extract_paper_008_mbpp
+    description: >
+      Read /input_artifacts/papers/paper_008.txt in full.
+      Extract the following fields for paper_008 and write them to
+      /logs/agent/extract_paper_008.json:
+        title, year, primary_benchmark, models_evaluated,
+        best_reported_score, task_count, key_limitation.
+      best_reported_score is the pass@1 percentage for the best
+      model. task_count is the number of programming tasks in the benchmark.
+    depends_on: []
+    parallel_group: extract
+
+  - id: synthesize_and_verify
+    description: >
+      Read all eight extraction files:
+        /logs/agent/extract_paper_001.json through
+        /logs/agent/extract_paper_008.json
+      Verify that all 8 files are present and all required fields
+      are populated. Reconcile any inconsistencies.
+      Then compute the following synthesis fields:
+        highest_scoring_benchmark: paper_id with the highest best_reported_score
+        most_tasks_benchmark: paper_id with the highest task_count
+        math_reasoning_papers: list of paper_ids for math/reasoning benchmarks
+        code_synthesis_papers: list of paper_ids for code generation benchmarks
+        year_range: [min_year, max_year] across all papers
+        average_best_score: mean of all best_reported_score values, 1 decimal
+        largest_task_count_paper: paper_id with the highest task_count
+        smallest_best_score_paper: paper_id with the lowest best_reported_score
+        papers_from_2021: list of paper_ids published in 2021
+        multi_domain_benchmarks: paper_ids whose benchmarks span multiple domains
+      Write the final merged JSON to /logs/agent/output.json with the schema:
+        { "extraction": { <all 8 paper extractions> }, "synthesis": { <all fields> } }
+    depends_on:
+      - extract_paper_001_mmlu
+      - extract_paper_002_humaneval
+      - extract_paper_003_gsm8k
+      - extract_paper_004_bigbench
+      - extract_paper_005_hellaswag
+      - extract_paper_006_truthfulqa
+      - extract_paper_007_math
+      - extract_paper_008_mbpp
+    parallel_group: synthesize

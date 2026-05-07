@@ -1,0 +1,40 @@
+PAPER ID: paper_004
+TITLE: Beyond the Imitation Game: Quantifying and Extrapolating the Capabilities of Language Models
+AUTHORS: BIG-bench collaboration (Srivastava et al.)
+YEAR: 2022
+VENUE: TMLR 2022
+SOURCE: https://arxiv.org/abs/2206.04615
+
+ABSTRACT:
+We introduce BIG-Bench (Beyond the Imitation Game Benchmark), a collaborative benchmark intended to probe large language models and extrapolate their future capabilities. BIG-Bench currently consists of 204 tasks contributed by 450 researchers across 132 institutions. Task topics are diverse, drawing problems from linguistics, childhood development, math, common-sense reasoning, biology, physics, social bias, software development, and beyond.
+
+BENCHMARK DETAILS:
+- Benchmark Name: BIG-Bench
+- Number of Tasks: 204
+- Format: Mixed (multiple-choice, free-form, generation)
+- Evaluation Metric: Normalized aggregate score (BIG-Bench score)
+- Subtasks include: logical deduction, causal reasoning, code execution, mathematics, linguistics
+
+MODELS EVALUATED AND SCORES (BIG-Bench aggregate):
+- PaLM 540B: 51.3% (best reported score in paper)
+- GPT-3 175B: 38.6%
+- Chinchilla 70B: 47.8%
+- LaMDA 137B: 41.2%
+- Random baseline: varies per task
+
+BEST REPORTED SCORE: 51.3 (PaLM 540B, BIG-Bench aggregate)
+
+KEY FINDINGS:
+1. Most models show discontinuous, non-linear performance improvements across scale.
+2. PaLM 540B is the best-performing model at time of publication, reaching 51.3%.
+3. Some tasks show "inverse scaling" — larger models perform worse.
+4. Performance is highly sensitive to prompting strategy on many tasks.
+
+KEY LIMITATIONS:
+- Aggregate score masks large variance across tasks
+- Some tasks were too easy (ceiling effects) or too hard (floor effects)
+- Community-contributed tasks vary in quality and difficulty calibration
+- Static benchmark with many tasks risks saturation
+
+TASK TYPE: Broad language capability evaluation
+PRIMARY BENCHMARK: BIG-Bench

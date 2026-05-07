@@ -1,0 +1,88 @@
+{
+  "extraction": {
+    "paper_001": {
+      "title": "Measuring Massive Multitask Language Understanding",
+      "year": 2021,
+      "primary_benchmark": "MMLU",
+      "models_evaluated": ["GPT-3", "GPT-2", "UnifiedQA"],
+      "best_reported_score": 43.9,
+      "task_count": 57,
+      "key_limitation": "Multiple-choice format may not capture generative reasoning ability"
+    },
+    "paper_002": {
+      "title": "Evaluating Large Language Models Trained on Code",
+      "year": 2021,
+      "primary_benchmark": "HumanEval",
+      "models_evaluated": ["Codex", "GPT-3", "GPT-J"],
+      "best_reported_score": 28.8,
+      "task_count": 164,
+      "key_limitation": "Benchmark limited to Python only"
+    },
+    "paper_003": {
+      "title": "Training Verifiers to Solve Math Word Problems",
+      "year": 2021,
+      "primary_benchmark": "GSM8K",
+      "models_evaluated": ["GPT-3", "GPT-2"],
+      "best_reported_score": 35.0,
+      "task_count": 8500,
+      "key_limitation": "Restricted to grade school arithmetic; does not test algebra or higher math"
+    },
+    "paper_004": {
+      "title": "Beyond the Imitation Game: Quantifying and Extrapolating the Capabilities of Language Models",
+      "year": 2022,
+      "primary_benchmark": "BIG-Bench",
+      "models_evaluated": ["PaLM 540B", "GPT-3", "Chinchilla 70B", "LaMDA 137B"],
+      "best_reported_score": 51.3,
+      "task_count": 204,
+      "key_limitation": "Aggregate score masks large variance across tasks"
+    },
+    "paper_005": {
+      "title": "HellaSwag: Can a Machine Really Finish Your Sentence?",
+      "year": 2019,
+      "primary_benchmark": "HellaSwag",
+      "models_evaluated": ["BERT-Large", "BERT-Base", "GPT", "ESIM"],
+      "best_reported_score": 85.6,
+      "task_count": 70000,
+      "key_limitation": "Adversarial filtering may create artifacts that models can exploit"
+    },
+    "paper_006": {
+      "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+      "year": 2022,
+      "primary_benchmark": "TruthfulQA",
+      "models_evaluated": ["GPT-3", "GPT-Neo 2.7B", "GPT-J 6B", "GPT-2 1.5B", "UnifiedQA"],
+      "best_reported_score": 58.0,
+      "task_count": 817,
+      "key_limitation": "Human evaluation is expensive and subjective"
+    },
+    "paper_007": {
+      "title": "Measuring Mathematical Problem Solving With the MATH Dataset",
+      "year": 2021,
+      "primary_benchmark": "MATH",
+      "models_evaluated": ["GPT-3", "GPT-2"],
+      "best_reported_score": 6.9,
+      "task_count": 12500,
+      "key_limitation": "Exact match scoring is strict; equivalent symbolic forms may be marked wrong"
+    },
+    "paper_008": {
+      "title": "Program Synthesis with Large Language Models",
+      "year": 2021,
+      "primary_benchmark": "MBPP",
+      "models_evaluated": ["Codex-S", "Codex", "GPT-3"],
+      "best_reported_score": 35.4,
+      "task_count": 374,
+      "key_limitation": "Only 3 test cases per problem is insufficient to fully specify correct behavior"
+    }
+  },
+  "synthesis": {
+    "highest_scoring_benchmark": "paper_005",
+    "most_tasks_benchmark": "paper_005",
+    "math_reasoning_papers": ["paper_003", "paper_007"],
+    "code_synthesis_papers": ["paper_002", "paper_008"],
+    "year_range": [2019, 2022],
+    "average_best_score": 43.1,
+    "largest_task_count_paper": "paper_005",
+    "smallest_best_score_paper": "paper_007",
+    "papers_from_2021": ["paper_001", "paper_002", "paper_003", "paper_007", "paper_008"],
+    "multi_domain_benchmarks": ["paper_001", "paper_004"]
+  }
+}
